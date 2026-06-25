@@ -8,3 +8,4 @@ imageio-ffmpeg
 tqdm
 certifi
 huggingface_hub
+umap-learn

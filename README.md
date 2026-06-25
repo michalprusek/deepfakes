@@ -17,9 +17,12 @@ identity centroid + a basic (Otsu) threshold**.
    512-D, unit length). The notebook includes a section on the **encoder architecture**
    (SCRFD alignment → IResNet-50 backbone → L2-normalized embedding, and why the
    ArcFace angular-margin loss makes identities cluster).
-3. **Detect** — take the centroid of the genuine majority (trimmed mean), score each
+3. **Visualize** — a **UMAP** 2-D projection of the embeddings (right after encoding)
+   shows the genuine and swapped frames as separate clusters before any detector runs.
+4. **Detect** — take the centroid of the genuine majority (trimmed mean), score each
    frame by `1 - cos(x, centroid)`, threshold with Otsu. Genuine frames sit near 0;
-   swapped frames jump toward 1.
+   swapped frames jump toward 1. The verdict is rendered back onto the video with face
+   boxes + keypoints right under the detection step.
 
 ## Result on the sample clip
 
@@ -35,6 +38,10 @@ separate perfectly — see the distance histogram below. Harder cases (same-gend
 swaps, smooth blends, heavy compression) would lower the score; that is discussed in
 the notebook's *Limitations*.
 
+The UMAP projection of the embeddings shows the two identities as separate clusters,
+and the distance-to-centroid histogram is cleanly bimodal:
+
+![UMAP projection](outputs/umap.png)
 ![distance histogram](outputs/histogram.png)
 
 ## Run it
@@ -57,6 +64,7 @@ The notebook downloads everything it needs (sample videos, the `buffalo_l` model
 - `outputs/manipulated.mp4` — the partially-swapped video.
 - `outputs/manipulated_annotated.mp4` — same video with face **boxes + 5 keypoints +
   the per-frame verdict** (green = genuine, red = flagged fake).
+- `outputs/umap.png` — UMAP 2-D projection of the embeddings, coloured by label.
 - `outputs/histogram.png` — distance-to-centroid histogram coloured by label.
 
 ## Ethics / license
